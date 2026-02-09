@@ -1,0 +1,30 @@
+/*
+Theme Name: xtnd Child
+Template: xtnd
+Description: Child theme of xtnd
+Author: Oliver
+Version: 1.0
+Text Domain: xtnd-child
+*/
+
+/* Custom CSS - Override parent styles */
+body {
+    background-color: #f0f0f1;
+}
+
+header {
+    background-color: #ff6600;
+}
+
+header h1 {
+    color: #ffffff;
+}
+
+main {
+    background-color: #ffffff;
+    border-radius: 10px;
+}
+
+footer {
+    background-color: #333333;
+}
