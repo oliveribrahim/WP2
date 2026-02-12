@@ -1,7 +1,7 @@
 <?php
 /**
- * Title: Centered statement, small
- * Slug: twentytwentyfour/text-centered-statement-small
+ * Title: Centered statement, my-small-theme
+ * Slug: twentytwentyfour/text-centered-statement-my-small-theme
  * Categories: text, about
  * Keywords: mission, introduction
  * Viewport width: 1200

@@ -34,13 +34,22 @@ function xtnd_register_movie_cpt() {
             'labels'       => array(
                     'name'          => 'Movies',
                     'singular_name' => 'Movie',
+                    'add_new'       => 'Add New Movie',
+                    'add_new_item'  => 'Add New Movie',
+                    'edit_item'     => 'Edit Movie',
+                    'new_item'      => 'New Movie',
+                    'view_item'     => 'View Movie',
+                    'search_items'  => 'Search Movies',
+                    'not_found'     => 'No movies found',
+                    'not_found_in_trash' => 'No movies found in Trash',
             ),
             'public'       => true,
             'menu_icon'    => 'dashicons-video-alt2',
-            'supports'     => array( 'title', 'editor', 'thumbnail' ),
+            'supports'     => array( 'title', 'editor', 'thumbnail', 'excerpt' ),
             'has_archive'  => true,
             'rewrite'      => array( 'slug' => 'movies' ),
             'show_in_rest' => true,
+            'menu_position' => 5,
     ) );
 }
 
@@ -101,6 +110,11 @@ function xtnd_save_movie_meta( $post_id ) {
         return;
     }
 
+    // Check permissions
+    if ( ! current_user_can( 'edit_post', $post_id ) ) {
+        return;
+    }
+
     // Save duration
     if ( isset( $_POST['duration'] ) ) {
         update_post_meta( $post_id, 'duration', sanitize_text_field( $_POST['duration'] ) );
@@ -113,3 +127,10 @@ function xtnd_save_movie_meta( $post_id ) {
 }
 
 add_action( 'save_post', 'xtnd_save_movie_meta' );
+
+// Flush rewrite rules on theme activation
+function xtnd_flush_rewrite_rules() {
+    xtnd_register_movie_cpt();
+    flush_rewrite_rules();
+}
+add_action( 'after_switch_theme', 'xtnd_flush_rewrite_rules' );

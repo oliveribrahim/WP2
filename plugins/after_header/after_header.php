@@ -101,11 +101,11 @@ function aht_display_text() {
             font-size:16px;
         ">' .  esc_html($text) . '</p>';
 
-        echo '<small style="
+        echo '<my-small-theme style="
             display:block;
             text-align:center;
             color:#aaa;
         ">
-        </small>';
+        </my-small-theme>';
     }
 }

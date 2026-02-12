@@ -18,7 +18,7 @@
 		<!-- wp:column -->
 		<div class="wp-block-column">
 			<!-- wp:heading -->
-			<h2 class="wp-block-heading"><?php esc_html_e( 'Our small team is a group of driven, detail-oriented people who are passionate about their customers.', 'twentytwentyfive' ); ?></h2>
+			<h2 class="wp-block-heading"><?php esc_html_e( 'Our my-small-theme team is a group of driven, detail-oriented people who are passionate about their customers.', 'twentytwentyfive' ); ?></h2>
 			<!-- /wp:heading -->
 		</div>
 		<!-- /wp:column -->

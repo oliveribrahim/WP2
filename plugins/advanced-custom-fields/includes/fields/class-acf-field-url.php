@@ -70,7 +70,7 @@ if ( ! class_exists( 'acf_field_url' ) ) :
 
 			// render
 			$html  = '<div class="acf-input-wrap acf-url">';
-			$html .= '<i class="acf-icon -globe -small"></i>' . acf_get_text_input( $atts );
+			$html .= '<i class="acf-icon -globe -my-small-theme"></i>' . acf_get_text_input( $atts );
 			$html .= '</div>';
 
 			// return

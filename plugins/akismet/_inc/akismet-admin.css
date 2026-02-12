@@ -699,7 +699,7 @@ h3.akismet-enter-api-key-box__header {
 	}
 }
 
-/* Gutenberg small breakpoint */
+/* Gutenberg my-small-theme breakpoint */
 @media screen and (max-width: 600px) {
 	.akismet-compatible-plugins__list {
 		gap: 10px;

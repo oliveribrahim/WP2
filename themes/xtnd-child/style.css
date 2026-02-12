@@ -28,3 +28,143 @@ main {
 footer {
     background-color: #333333;
 }
+
+/* Movie Archive Styles */
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    margin: 30px 0;
+}
+
+.movie-item {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.movie-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.movie-thumbnail {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background: #f0f0f0;
+}
+
+.movie-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.movie-content {
+    padding: 20px;
+}
+
+.movie-content h2 {
+    margin: 0 0 10px 0;
+    font-size: 1.3rem;
+}
+
+.movie-content h2 a {
+    color: #333;
+    text-decoration: none;
+}
+
+.movie-content h2 a:hover {
+    color: #ff6600;
+}
+
+.movie-excerpt {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.movie-meta {
+    display: flex;
+    gap: 15px;
+    font-size: 0.85rem;
+    color: #888;
+    margin-top: 10px;
+}
+
+.movie-meta .duration,
+.movie-meta .rating {
+    display: inline-block;
+}
+
+/* Single Movie Styles */
+.single-movie {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.movie-header {
+    margin-bottom: 30px;
+}
+
+.movie-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.movie-meta {
+    display: flex;
+    gap: 20px;
+    font-size: 1rem;
+    color: #666;
+}
+
+.movie-featured-image {
+    margin: 30px 0;
+    text-align: center;
+}
+
+.movie-featured-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.movie-content {
+    line-height: 1.8;
+    font-size: 1.1rem;
+    margin: 30px 0;
+}
+
+.movie-excerpt {
+    background: #f9f9f9;
+    padding: 20px;
+    border-left: 4px solid #ff6600;
+    margin: 30px 0;
+}
+
+.movie-navigation {
+    display: flex;
+    justify-content: space-between;
+    margin: 40px 0;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+}
+
+.movie-navigation a {
+    color: #ff6600;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.movie-navigation a:hover {
+    text-decoration: underline;
+}
+
+.pagination {
+    margin: 40px 0;
+    text-align: center;
+}

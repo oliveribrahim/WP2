@@ -1,39 +1,54 @@
-<?php
-get_header(); ?>
-
-<h1><?php the_title(); ?></h1>
-
-<?php if (has_post_thumbnail()) : ?>
-    <?php the_post_thumbnail('large'); ?>
-<?php endif; ?>
-
-<div>
-    <?php the_content(); ?>
-</div>
-
-<?php get_footer(); ?>
-
-
-
 <?php get_header(); ?>
 
-<h1><?php the_title(); ?></h1>
+<main>
+    <?php while ( have_posts() ) : the_post(); ?>
+        <article class="single-movie">
+            <header class="movie-header">
+                <h1><?php the_title(); ?></h1>
+                
+                <?php
+                $duration = get_post_meta( get_the_ID(), 'duration', true );
+                $rating   = get_post_meta( get_the_ID(), 'rating', true );
+                if ( $duration || $rating ) :
+                    ?>
+                    <div class="movie-meta">
+                        <?php if ( $duration ) : ?>
+                            <span class="duration">Duration: <?php echo esc_html( $duration ); ?> minutes</span>
+                        <?php endif; ?>
+                        <?php if ( $rating ) : ?>
+                            <span class="rating">Rating: <?php echo esc_html( $rating ); ?></span>
+                        <?php endif; ?>
+                    </div>
+                <?php endif; ?>
+            </header>
 
-<?php
-$duration = get_post_meta(get_the_ID(), 'duration', true);
-$rating   = get_post_meta(get_the_ID(), 'rating', true);
-?>
+            <?php if ( has_post_thumbnail() ) : ?>
+                <div class="movie-featured-image">
+                    <?php the_post_thumbnail( 'large' ); ?>
+                </div>
+            <?php endif; ?>
 
-<?php if ($duration) : ?>
-    <p><strong>Duration:</strong> <?php echo esc_html($duration); ?> minutes</p>
-<?php endif; ?>
+            <div class="movie-content">
+                <?php the_content(); ?>
+            </div>
 
-<?php if ($rating) : ?>
-    <p><strong>Rating:</strong> <?php echo esc_html($rating); ?></p>
-<?php endif; ?>
+            <?php if ( has_excerpt() ) : ?>
+                <div class="movie-excerpt">
+                    <p><strong>Summary:</strong> <?php the_excerpt(); ?></p>
+                </div>
+            <?php endif; ?>
+        </article>
 
-<div>
-    <?php the_content(); ?>
-</div>
+        <nav class="movie-navigation">
+            <div class="nav-previous">
+                <?php previous_post_link( '%link', '← Previous Movie' ); ?>
+            </div>
+            <div class="nav-next">
+                <?php next_post_link( '%link', 'Next Movie →' ); ?>
+            </div>
+        </nav>
+
+    <?php endwhile; ?>
+</main>
 
 <?php get_footer(); ?>

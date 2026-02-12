@@ -1,0 +1,12 @@
+# Ignore uploads
+uploads/
+
+# Ignore cache
+cache/
+
+# Ignore node_modules
+node_modules/
+
+# Ignore system files
+.DS_Store
+Thumbs.db
